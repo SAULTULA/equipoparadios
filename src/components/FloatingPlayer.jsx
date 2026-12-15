@@ -32,13 +32,23 @@ export function FloatingPlayer() {
       if (audio && audio.paused) {
         audio
           .play()
-          .then(() => setIsPlaying(true))
+          .then(() => {
+            setIsPlaying(true);
+            window.removeEventListener('pointerdown', unlock);
+            window.removeEventListener('keydown', unlock);
+            window.removeEventListener('touchstart', unlock);
+          })
           .catch(() => {});
       }
-      window.removeEventListener('pointerdown', unlock);
     };
     window.addEventListener('pointerdown', unlock);
-    return () => window.removeEventListener('pointerdown', unlock);
+    window.addEventListener('keydown', unlock);
+    window.addEventListener('touchstart', unlock);
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+      window.removeEventListener('touchstart', unlock);
+    };
   }, []);
 
   const togglePlay = () => {
@@ -70,7 +80,7 @@ export function FloatingPlayer() {
       <div className={styles.player__top}>
         <div className={styles.player__info}>
           <span className={styles.player__label}>
-            {current.isRadio ? '● En Vivo' : `Tema ${index + 1} de 3`}
+            {current.isRadio ? '● En Vivo' : isPlaying ? `Tema ${index + 1} de 3` : '▶ Tocá Play para escuchar'}
           </span>
           <span className={styles.player__title}>{current.title}</span>
         </div>
