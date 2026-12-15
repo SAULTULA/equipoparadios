@@ -3,9 +3,9 @@ import { Pause, Play, Radio, SkipBack, SkipForward } from 'lucide-react';
 import styles from './FloatingPlayer.module.css';
 
 const PLAYLIST = [
-  { title: 'Siete Amigos', src: '/Siete Amigos.mp3', isRadio: false },
-  { title: 'Siete Amigos (Latin)', src: '/Siete amigos latin.mp3', isRadio: false },
-  { title: 'Siete Amigos (Rock)', src: '/Siete amigos rock.mp3', isRadio: false },
+  { title: 'Siete Amigos', src: encodeURI('/Siete Amigos.mp3'), isRadio: false },
+  { title: 'Siete Amigos (Latin)', src: encodeURI('/Siete amigos latin.mp3'), isRadio: false },
+  { title: 'Siete Amigos (Rock)', src: encodeURI('/Siete amigos rock.mp3'), isRadio: false },
   { title: 'Radio en Vivo', src: 'https://stream.zeno.fm/mfer4shs398uv', isRadio: true },
 ];
 
@@ -26,36 +26,17 @@ export function FloatingPlayer() {
       .catch(() => setIsPlaying(false));
   }, [index, current.src]);
 
-  useEffect(() => {
-    const unlock = () => {
-      const audio = audioRef.current;
-      if (audio && audio.paused) {
-        audio
-          .play()
-          .then(() => {
-            setIsPlaying(true);
-            window.removeEventListener('pointerdown', unlock);
-            window.removeEventListener('keydown', unlock);
-            window.removeEventListener('touchstart', unlock);
-          })
-          .catch(() => {});
-      }
-    };
-    window.addEventListener('pointerdown', unlock);
-    window.addEventListener('keydown', unlock);
-    window.addEventListener('touchstart', unlock);
-    return () => {
-      window.removeEventListener('pointerdown', unlock);
-      window.removeEventListener('keydown', unlock);
-      window.removeEventListener('touchstart', unlock);
-    };
-  }, []);
-
   const togglePlay = () => {
     const audio = audioRef.current;
     if (!audio) return;
+    if (!audio.src) {
+      audio.src = current.src;
+    }
     if (audio.paused) {
-      audio.play().then(() => setIsPlaying(true)).catch(() => {});
+      audio
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
     } else {
       audio.pause();
       setIsPlaying(false);
@@ -76,11 +57,21 @@ export function FloatingPlayer() {
 
   return (
     <div className={styles.player}>
-      <audio ref={audioRef} autoPlay onEnded={handleNext} preload="auto" />
+      <audio
+        ref={audioRef}
+        onEnded={handleNext}
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        preload="auto"
+      />
       <div className={styles.player__top}>
         <div className={styles.player__info}>
           <span className={styles.player__label}>
-            {current.isRadio ? '● En Vivo' : isPlaying ? `Tema ${index + 1} de 3` : '▶ Tocá Play para escuchar'}
+            {current.isRadio
+              ? '● En Vivo'
+              : isPlaying
+                ? `Tema ${index + 1} de 3`
+                : '▶ Tocá Play para escuchar'}
           </span>
           <span className={styles.player__title}>{current.title}</span>
         </div>

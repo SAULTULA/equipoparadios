@@ -12,6 +12,17 @@ export function HeroTicket() {
   return (
     <section id="inicio" className={styles.hero}>
       <div className={styles.hero__container}>
+        <div className={styles.hero__visual}>
+          <div className={styles.hero__imageFrame}>
+            <img
+              src={EVENT_CONFIG.heroImage}
+              alt="Los 7 integrantes de Equipo para Dios"
+              className={styles.hero__image}
+            />
+          </div>
+          <FloatingPlayer />
+        </div>
+
         <div className={styles.hero__content}>
           <span className={styles.hero__badge}>
             <Sparkles size={14} />
@@ -68,17 +79,6 @@ export function HeroTicket() {
               <span>Conocer a los 7 amigos</span>
             </a>
           </div>
-        </div>
-
-        <div className={styles.hero__visual}>
-          <div className={styles.hero__imageFrame}>
-            <img
-              src={EVENT_CONFIG.heroImage}
-              alt="Los 7 integrantes de Equipo para Dios"
-              className={styles.hero__image}
-            />
-          </div>
-          <FloatingPlayer />
         </div>
       </div>
     </section>
