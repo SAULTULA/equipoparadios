@@ -1,0 +1,111 @@
+.marqueeWrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  perspective: 900px;
+}
+
+.marqueeHero {
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: visible;
+  padding: var(--space-10) 0 var(--space-4);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.marqueeHero__track {
+  display: flex;
+  width: max-content;
+  gap: var(--space-10);
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marqueeHero__item {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2rem, 1.4rem + 3vw, 3.8rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-text-primary);
+}
+
+.marqueeHero__char {
+  display: inline-block;
+  transform-style: preserve-3d;
+  animation: charZoom 2.4s ease-in-out infinite;
+}
+
+@keyframes charZoom {
+  0%,
+  100% {
+    transform: perspective(400px) rotateY(-25deg) translateZ(-30px) scale(0.85);
+    color: rgba(248, 250, 252, 0.72);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  }
+  50% {
+    transform: perspective(400px) rotateY(0deg) translateZ(110px) scale(1.45);
+    color: #fde68a;
+    text-shadow: 0 0 32px rgba(245, 158, 11, 1), 0 16px 28px rgba(0, 0, 0, 0.95);
+  }
+}
+
+.marqueeHero__star {
+  color: var(--color-accent-gold);
+}
+
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--color-accent-gold), #d97706);
+  color: #090b10;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  gap: var(--space-8);
+  animation: marqueeScrollReverse 24s linear infinite;
+}
+
+.marqueeWrap:hover .marqueeHero__track,
+.marqueeWrap:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__item {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeScrollReverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}

@@ -1,0 +1,183 @@
+.schedule {
+  padding: var(--space-16) var(--space-4);
+}
+
+.schedule__container {
+  max-width: 96vw;
+  margin: 0 auto;
+}
+
+.schedule__header {
+  max-width: var(--container-max);
+  margin: 0 auto var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.schedule__eyebrow {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent-gold);
+}
+
+.schedule__title {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 800;
+}
+
+.schedule__subtitle {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  max-width: 60ch;
+}
+
+.bookStage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  perspective: 2200px;
+}
+
+.book {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  transform-style: preserve-3d;
+}
+
+.book__leftBase {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+  background: linear-gradient(90deg, #121726 0%, #0d111b 100%);
+  border: 1px solid var(--color-border-strong);
+  padding: var(--space-10);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.book__page {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  cursor: pointer;
+}
+
+.book__page--flipped {
+  transform: rotateY(-180deg);
+}
+
+.book__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  padding: var(--space-10);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--color-border-strong);
+  box-shadow: inset 12px 0 28px rgba(0, 0, 0, 0.35);
+}
+
+.book__face--front {
+  background: linear-gradient(135deg, #192033 0%, #111624 100%);
+  border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+}
+
+.book__face--back {
+  background: linear-gradient(225deg, #151b2b 0%, #0e131f 100%);
+  border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+  transform: rotateY(180deg);
+  box-shadow: inset -12px 0 28px rgba(0, 0, 0, 0.35);
+}
+
+.book__pageNum {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.book__time {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3.2rem);
+  font-weight: 900;
+  color: var(--color-accent-gold);
+  line-height: 1.05;
+}
+
+.book__itemTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-top: var(--space-2);
+}
+
+.book__desc {
+  font-size: clamp(1rem, 0.95rem + 0.4vw, 1.25rem);
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+}
+
+.book__status {
+  align-self: flex-start;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent-gold-soft);
+  color: var(--color-accent-gold-hover);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.book__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.book__navBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.book__navBtn:hover:not(:disabled) {
+  background-color: var(--color-accent-gold);
+  color: #090b10;
+  transform: translateY(-1px);
+}
+
+.book__navBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
