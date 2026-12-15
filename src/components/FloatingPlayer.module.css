@@ -5,8 +5,7 @@
   width: 100%;
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-lg);
-  background: rgba(16, 20, 32, 0.92);
-  backdrop-filter: blur(12px);
+  background: rgba(16, 20, 32, 0.96);
   border: 1px solid rgba(245, 158, 11, 0.45);
   box-shadow: var(--shadow-lg), 0 0 24px rgba(245, 158, 11, 0.22);
   transition: transform 0.35s ease;

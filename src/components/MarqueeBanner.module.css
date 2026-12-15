@@ -20,6 +20,7 @@
   width: max-content;
   gap: var(--space-10);
   animation: marqueeScroll 28s linear infinite;
+  will-change: transform;
 }
 
 .marqueeHero__item {
@@ -44,14 +45,12 @@
 @keyframes charZoom {
   0%,
   100% {
-    transform: perspective(400px) rotateY(-25deg) translateZ(-30px) scale(0.85);
-    color: rgba(248, 250, 252, 0.72);
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    transform: translateZ(-20px) scale(0.9);
+    color: rgba(248, 250, 252, 0.78);
   }
   50% {
-    transform: perspective(400px) rotateY(0deg) translateZ(110px) scale(1.45);
+    transform: translateZ(60px) scale(1.35);
     color: #fde68a;
-    text-shadow: 0 0 32px rgba(245, 158, 11, 1), 0 16px 28px rgba(0, 0, 0, 0.95);
   }
 }
 
