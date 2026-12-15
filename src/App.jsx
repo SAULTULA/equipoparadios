@@ -58,7 +58,7 @@ export default function App() {
               }}
             >
               <img
-                src="/ksm.png"
+                src="/images/ksm.png"
                 alt="KSM Servicios"
                 style={{ height: '26px', width: 'auto', objectFit: 'contain' }}
               />
