@@ -31,6 +31,41 @@ export default function App() {
             Norberto Aquino · Emanuel Aquino · Nicolás Cáceres · Marcelo Verón · Emilio Enriquez ·
             Luis Peres · Saúl Tula
           </p>
+          <div
+            style={{
+              marginTop: '1.25rem',
+              paddingTop: '1rem',
+              borderTop: '1px solid rgba(255,255,255,0.06)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0.6rem',
+              flexWrap: 'wrap',
+              fontSize: '0.78rem',
+              color: 'var(--color-text-secondary)',
+            }}
+          >
+            <a
+              href="https://ksmservicios.com.ar"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.45rem',
+                fontWeight: 700,
+                color: 'var(--color-accent-gold)',
+              }}
+            >
+              <img
+                src="/ksm.png"
+                alt="KSM Servicios"
+                style={{ height: '26px', width: 'auto', objectFit: 'contain' }}
+              />
+              <span>ksmservicios.com.ar</span>
+            </a>
+            <span>· © {new Date().getFullYear()} Todos los derechos reservados.</span>
+          </div>
         </div>
       </footer>
     </>
